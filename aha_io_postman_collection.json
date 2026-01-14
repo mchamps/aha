@@ -1,572 +1,1017 @@
 {
 	"info": {
 		"_postman_id": "b5c25146-cf10-48ae-abb6-ed4e75444247",
-		"name": "Aha.io",
+		"name": "Aha.io API",
+		"description": "A comprehensive Postman collection for interacting with the Aha.io API. This collection provides examples for common data extraction operations.\n\n## Setup\n\n1. Create an environment with the following variables:\n   - `aha_subdomain`: Your Aha.io subdomain\n   - `aha_api_key`: Your API key\n   - `product_id`: Default product reference (e.g., PROD)\n\n2. Select the environment before making requests\n\n## Authentication\n\nThis collection uses Bearer token authentication. Your API key is automatically included in all requests via the collection-level auth setting.\n\n## More Information\n\nFor official API documentation, visit: https://aha.io/api",
 		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
 	},
 	"item": [
 		{
-			"name": "Products - List All Products",
-			"request": {
-				"method": "GET",
-				"header": [],
-				"url": {
-					"raw": "https://my-aha-instance.aha.io/api/v1/products",
-					"protocol": "https",
-					"host": [
-						"my-aha-instance",
-						"aha",
-						"io"
-					],
-					"path": [
-						"api",
-						"v1",
-						"products"
-					]
+			"name": "Products",
+			"description": "Endpoints for managing and retrieving product information",
+			"item": [
+				{
+					"name": "List All Products",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "https://{{aha_subdomain}}.aha.io/api/v1/products",
+							"protocol": "https",
+							"host": [
+								"{{aha_subdomain}}",
+								"aha",
+								"io"
+							],
+							"path": [
+								"api",
+								"v1",
+								"products"
+							]
+						},
+						"description": "Retrieves a list of all products in your Aha.io account. Returns basic product information including name, reference prefix, and creation date."
+					},
+					"response": []
+				},
+				{
+					"name": "Get A Specific Product",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "https://{{aha_subdomain}}.aha.io/api/v1/products/{{product_id}}",
+							"protocol": "https",
+							"host": [
+								"{{aha_subdomain}}",
+								"aha",
+								"io"
+							],
+							"path": [
+								"api",
+								"v1",
+								"products",
+								"{{product_id}}"
+							]
+						},
+						"description": "Retrieves detailed information about a specific product by its reference prefix or ID."
+					},
+					"response": []
+				},
+				{
+					"name": "List Competitors In A Product",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "https://{{aha_subdomain}}.aha.io/api/v1/products/{{product_id}}/competitors",
+							"protocol": "https",
+							"host": [
+								"{{aha_subdomain}}",
+								"aha",
+								"io"
+							],
+							"path": [
+								"api",
+								"v1",
+								"products",
+								"{{product_id}}",
+								"competitors"
+							]
+						},
+						"description": "Retrieves a list of competitors defined for a specific product."
+					},
+					"response": []
+				},
+				{
+					"name": "List Personas In A Product",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "https://{{aha_subdomain}}.aha.io/api/v1/products/{{product_id}}/personas",
+							"protocol": "https",
+							"host": [
+								"{{aha_subdomain}}",
+								"aha",
+								"io"
+							],
+							"path": [
+								"api",
+								"v1",
+								"products",
+								"{{product_id}}",
+								"personas"
+							]
+						},
+						"description": "Retrieves a list of personas (user profiles) defined for a specific product."
+					},
+					"response": []
+				},
+				{
+					"name": "List Features In A Product",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "https://{{aha_subdomain}}.aha.io/api/v1/products/{{product_id}}/features",
+							"protocol": "https",
+							"host": [
+								"{{aha_subdomain}}",
+								"aha",
+								"io"
+							],
+							"path": [
+								"api",
+								"v1",
+								"products",
+								"{{product_id}}",
+								"features"
+							],
+							"query": [
+								{
+									"key": "page",
+									"value": "1",
+									"disabled": true
+								},
+								{
+									"key": "per_page",
+									"value": "50",
+									"disabled": true
+								}
+							]
+						},
+						"description": "Retrieves a paginated list of features for a specific product."
+					},
+					"response": []
+				},
+				{
+					"name": "List Ideas In A Product",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "https://{{aha_subdomain}}.aha.io/api/v1/products/{{product_id}}/ideas",
+							"protocol": "https",
+							"host": [
+								"{{aha_subdomain}}",
+								"aha",
+								"io"
+							],
+							"path": [
+								"api",
+								"v1",
+								"products",
+								"{{product_id}}",
+								"ideas"
+							],
+							"query": [
+								{
+									"key": "page",
+									"value": "1",
+									"disabled": true
+								},
+								{
+									"key": "per_page",
+									"value": "50",
+									"disabled": true
+								}
+							]
+						},
+						"description": "Retrieves a paginated list of ideas submitted for a specific product."
+					},
+					"response": []
 				}
-			},
-			"response": []
+			]
 		},
 		{
-			"name": "Products - Get A Specific Product",
-			"request": {
-				"method": "GET",
-				"header": [],
-				"url": {
-					"raw": "https://my-aha-instance.aha.io/api/v1/products/B2EB",
-					"protocol": "https",
-					"host": [
-						"my-aha-instance",
-						"aha",
-						"io"
-					],
-					"path": [
-						"api",
-						"v1",
-						"products",
-						"B2EB"
-					]
+			"name": "Features",
+			"description": "Endpoints for managing and retrieving feature information",
+			"item": [
+				{
+					"name": "List All Features",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "https://{{aha_subdomain}}.aha.io/api/v1/features",
+							"protocol": "https",
+							"host": [
+								"{{aha_subdomain}}",
+								"aha",
+								"io"
+							],
+							"path": [
+								"api",
+								"v1",
+								"features"
+							],
+							"query": [
+								{
+									"key": "page",
+									"value": "1",
+									"disabled": true
+								},
+								{
+									"key": "per_page",
+									"value": "50",
+									"disabled": true
+								}
+							]
+						},
+						"description": "Retrieves a paginated list of all features across all products. Use page and per_page parameters for pagination."
+					},
+					"response": []
+				},
+				{
+					"name": "Get A Specific Feature",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "https://{{aha_subdomain}}.aha.io/api/v1/features/{{product_id}}-123",
+							"protocol": "https",
+							"host": [
+								"{{aha_subdomain}}",
+								"aha",
+								"io"
+							],
+							"path": [
+								"api",
+								"v1",
+								"features",
+								"{{product_id}}-123"
+							]
+						},
+						"description": "Retrieves detailed information about a specific feature by its reference number (e.g., PROD-123)."
+					},
+					"response": []
+				},
+				{
+					"name": "List Requirements For A Feature",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "https://{{aha_subdomain}}.aha.io/api/v1/features/{{product_id}}-123/requirements",
+							"protocol": "https",
+							"host": [
+								"{{aha_subdomain}}",
+								"aha",
+								"io"
+							],
+							"path": [
+								"api",
+								"v1",
+								"features",
+								"{{product_id}}-123",
+								"requirements"
+							]
+						},
+						"description": "Retrieves a list of requirements associated with a specific feature."
+					},
+					"response": []
 				}
-			},
-			"response": []
+			]
 		},
 		{
-			"name": "Products - Get A Specific Product (Product Line = True)",
-			"request": {
-				"method": "GET",
-				"header": [],
-				"url": {
-					"raw": "https://my-aha-instance.aha.io/api/v1/products/B2EB",
-					"protocol": "https",
-					"host": [
-						"my-aha-instance",
-						"aha",
-						"io"
-					],
-					"path": [
-						"api",
-						"v1",
-						"products",
-						"B2EB"
-					]
+			"name": "Initiatives",
+			"description": "Endpoints for managing and retrieving initiative information",
+			"item": [
+				{
+					"name": "List All Initiatives",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "https://{{aha_subdomain}}.aha.io/api/v1/initiatives",
+							"protocol": "https",
+							"host": [
+								"{{aha_subdomain}}",
+								"aha",
+								"io"
+							],
+							"path": [
+								"api",
+								"v1",
+								"initiatives"
+							],
+							"query": [
+								{
+									"key": "page",
+									"value": "1",
+									"disabled": true
+								},
+								{
+									"key": "per_page",
+									"value": "50",
+									"disabled": true
+								}
+							]
+						},
+						"description": "Retrieves a paginated list of all initiatives. Initiatives are high-level strategic objectives that group related features."
+					},
+					"response": []
+				},
+				{
+					"name": "Get A Specific Initiative",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "https://{{aha_subdomain}}.aha.io/api/v1/initiatives/{{initiative_id}}",
+							"protocol": "https",
+							"host": [
+								"{{aha_subdomain}}",
+								"aha",
+								"io"
+							],
+							"path": [
+								"api",
+								"v1",
+								"initiatives",
+								"{{initiative_id}}"
+							]
+						},
+						"description": "Retrieves detailed information about a specific initiative by its ID or reference."
+					},
+					"response": []
 				}
-			},
-			"response": []
+			]
 		},
 		{
-			"name": "Competitors - List Competitors In A Product",
-			"request": {
-				"method": "GET",
-				"header": [],
-				"url": {
-					"raw": "https://my-aha-instance.aha.io/api/v1/products/B2EB/competitors",
-					"protocol": "https",
-					"host": [
-						"my-aha-instance",
-						"aha",
-						"io"
-					],
-					"path": [
-						"api",
-						"v1",
-						"products",
-						"B2EB",
-						"competitors"
-					]
+			"name": "Epics",
+			"description": "Endpoints for managing and retrieving epic information",
+			"item": [
+				{
+					"name": "List All Epics",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "https://{{aha_subdomain}}.aha.io/api/v1/epics",
+							"protocol": "https",
+							"host": [
+								"{{aha_subdomain}}",
+								"aha",
+								"io"
+							],
+							"path": [
+								"api",
+								"v1",
+								"epics"
+							],
+							"query": [
+								{
+									"key": "page",
+									"value": "1",
+									"disabled": true
+								},
+								{
+									"key": "per_page",
+									"value": "50",
+									"disabled": true
+								}
+							]
+						},
+						"description": "Retrieves a paginated list of all epics. Epics are large bodies of work that can be broken down into features."
+					},
+					"response": []
+				},
+				{
+					"name": "Get A Specific Epic",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "https://{{aha_subdomain}}.aha.io/api/v1/epics/{{epic_id}}",
+							"protocol": "https",
+							"host": [
+								"{{aha_subdomain}}",
+								"aha",
+								"io"
+							],
+							"path": [
+								"api",
+								"v1",
+								"epics",
+								"{{epic_id}}"
+							]
+						},
+						"description": "Retrieves detailed information about a specific epic by its ID or reference."
+					},
+					"response": []
 				}
-			},
-			"response": []
+			]
 		},
 		{
-			"name": "Personas - List Personas In A Product",
-			"request": {
-				"method": "GET",
-				"header": [],
-				"url": {
-					"raw": "https://my-aha-instance.aha.io/api/v1/products/B2EB/personas",
-					"protocol": "https",
-					"host": [
-						"my-aha-instance",
-						"aha",
-						"io"
-					],
-					"path": [
-						"api",
-						"v1",
-						"products",
-						"B2EB",
-						"personas"
-					]
+			"name": "Ideas",
+			"description": "Endpoints for managing and retrieving idea information",
+			"item": [
+				{
+					"name": "List All Ideas",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "https://{{aha_subdomain}}.aha.io/api/v1/ideas",
+							"protocol": "https",
+							"host": [
+								"{{aha_subdomain}}",
+								"aha",
+								"io"
+							],
+							"path": [
+								"api",
+								"v1",
+								"ideas"
+							],
+							"query": [
+								{
+									"key": "page",
+									"value": "1",
+									"disabled": true
+								},
+								{
+									"key": "per_page",
+									"value": "50",
+									"disabled": true
+								}
+							]
+						},
+						"description": "Retrieves a paginated list of all ideas across all products."
+					},
+					"response": []
+				},
+				{
+					"name": "Get A Specific Idea",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "https://{{aha_subdomain}}.aha.io/api/v1/ideas/{{idea_id}}",
+							"protocol": "https",
+							"host": [
+								"{{aha_subdomain}}",
+								"aha",
+								"io"
+							],
+							"path": [
+								"api",
+								"v1",
+								"ideas",
+								"{{idea_id}}"
+							]
+						},
+						"description": "Retrieves detailed information about a specific idea by its ID."
+					},
+					"response": []
 				}
-			},
-			"response": []
+			]
 		},
 		{
-			"name": "Goals - List All Goals",
-			"request": {
-				"method": "GET",
-				"header": [],
-				"url": {
-					"raw": "https://my-aha-instance.aha.io/api/v1/goals",
-					"protocol": "https",
-					"host": [
-						"my-aha-instance",
-						"aha",
-						"io"
-					],
-					"path": [
-						"api",
-						"v1",
-						"goals"
-					]
+			"name": "Releases",
+			"description": "Endpoints for managing and retrieving release information",
+			"item": [
+				{
+					"name": "List Releases In A Product",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "https://{{aha_subdomain}}.aha.io/api/v1/products/{{product_id}}/releases",
+							"protocol": "https",
+							"host": [
+								"{{aha_subdomain}}",
+								"aha",
+								"io"
+							],
+							"path": [
+								"api",
+								"v1",
+								"products",
+								"{{product_id}}",
+								"releases"
+							]
+						},
+						"description": "Retrieves a list of all releases for a specific product."
+					},
+					"response": []
+				},
+				{
+					"name": "Get A Specific Release",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "https://{{aha_subdomain}}.aha.io/api/v1/releases/{{product_id}}-R-1",
+							"protocol": "https",
+							"host": [
+								"{{aha_subdomain}}",
+								"aha",
+								"io"
+							],
+							"path": [
+								"api",
+								"v1",
+								"releases",
+								"{{product_id}}-R-1"
+							]
+						},
+						"description": "Retrieves detailed information about a specific release by its reference (e.g., PROD-R-1)."
+					},
+					"response": []
+				},
+				{
+					"name": "List Phases For A Release",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "https://{{aha_subdomain}}.aha.io/api/v1/releases/{{product_id}}-R-1/release_phases",
+							"protocol": "https",
+							"host": [
+								"{{aha_subdomain}}",
+								"aha",
+								"io"
+							],
+							"path": [
+								"api",
+								"v1",
+								"releases",
+								"{{product_id}}-R-1",
+								"release_phases"
+							]
+						},
+						"description": "Retrieves a list of phases for a specific release."
+					},
+					"response": []
+				},
+				{
+					"name": "List Features For A Release",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "https://{{aha_subdomain}}.aha.io/api/v1/releases/{{product_id}}-R-1/features",
+							"protocol": "https",
+							"host": [
+								"{{aha_subdomain}}",
+								"aha",
+								"io"
+							],
+							"path": [
+								"api",
+								"v1",
+								"releases",
+								"{{product_id}}-R-1",
+								"features"
+							]
+						},
+						"description": "Retrieves a list of features assigned to a specific release."
+					},
+					"response": []
 				}
-			},
-			"response": []
+			]
 		},
 		{
-			"name": "Goals - Get A Specific Goal",
-			"request": {
-				"method": "GET",
-				"header": [],
-				"url": {
-					"raw": "https://my-aha-instance.aha.io/api/v1/goals/7096535164077822842",
-					"protocol": "https",
-					"host": [
-						"my-aha-instance",
-						"aha",
-						"io"
-					],
-					"path": [
-						"api",
-						"v1",
-						"goals",
-						"7096535164077822842"
-					]
+			"name": "Goals & Strategy",
+			"description": "Endpoints for managing and retrieving goals and strategic information",
+			"item": [
+				{
+					"name": "List All Goals",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "https://{{aha_subdomain}}.aha.io/api/v1/goals",
+							"protocol": "https",
+							"host": [
+								"{{aha_subdomain}}",
+								"aha",
+								"io"
+							],
+							"path": [
+								"api",
+								"v1",
+								"goals"
+							]
+						},
+						"description": "Retrieves a list of all strategic goals defined in your Aha.io account."
+					},
+					"response": []
+				},
+				{
+					"name": "Get A Specific Goal",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "https://{{aha_subdomain}}.aha.io/api/v1/goals/{{goal_id}}",
+							"protocol": "https",
+							"host": [
+								"{{aha_subdomain}}",
+								"aha",
+								"io"
+							],
+							"path": [
+								"api",
+								"v1",
+								"goals",
+								"{{goal_id}}"
+							]
+						},
+						"description": "Retrieves detailed information about a specific goal by its ID."
+					},
+					"response": []
+				},
+				{
+					"name": "List All Strategic Visions",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "https://{{aha_subdomain}}.aha.io/api/v1/strategy_visions",
+							"protocol": "https",
+							"host": [
+								"{{aha_subdomain}}",
+								"aha",
+								"io"
+							],
+							"path": [
+								"api",
+								"v1",
+								"strategy_visions"
+							]
+						},
+						"description": "Retrieves a list of all strategic visions defined in your account."
+					},
+					"response": []
+				},
+				{
+					"name": "List All Strategic Models",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "https://{{aha_subdomain}}.aha.io/api/v1/strategy_models",
+							"protocol": "https",
+							"host": [
+								"{{aha_subdomain}}",
+								"aha",
+								"io"
+							],
+							"path": [
+								"api",
+								"v1",
+								"strategy_models"
+							]
+						},
+						"description": "Retrieves a list of all strategic models (business model canvases, etc.) in your account."
+					},
+					"response": []
+				},
+				{
+					"name": "List All Strategic Positions",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "https://{{aha_subdomain}}.aha.io/api/v1/strategy_positions",
+							"protocol": "https",
+							"host": [
+								"{{aha_subdomain}}",
+								"aha",
+								"io"
+							],
+							"path": [
+								"api",
+								"v1",
+								"strategy_positions"
+							]
+						},
+						"description": "Retrieves a list of all strategic positions defined in your account."
+					},
+					"response": []
 				}
-			},
-			"response": []
+			]
 		},
 		{
-			"name": "Strategic Visions - List All Strategic Visions",
-			"request": {
-				"method": "GET",
-				"header": [],
-				"url": {
-					"raw": "https://my-aha-instance.aha.io/api/v1/strategy_visions",
-					"protocol": "https",
-					"host": [
-						"my-aha-instance",
-						"aha",
-						"io"
-					],
-					"path": [
-						"api",
-						"v1",
-						"strategy_visions"
-					]
+			"name": "Users",
+			"description": "Endpoints for managing and retrieving user information",
+			"item": [
+				{
+					"name": "List All Users",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "https://{{aha_subdomain}}.aha.io/api/v1/users",
+							"protocol": "https",
+							"host": [
+								"{{aha_subdomain}}",
+								"aha",
+								"io"
+							],
+							"path": [
+								"api",
+								"v1",
+								"users"
+							]
+						},
+						"description": "Retrieves a list of all users in your Aha.io account."
+					},
+					"response": []
+				},
+				{
+					"name": "Get A Specific User",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "https://{{aha_subdomain}}.aha.io/api/v1/users/{{user_id}}",
+							"protocol": "https",
+							"host": [
+								"{{aha_subdomain}}",
+								"aha",
+								"io"
+							],
+							"path": [
+								"api",
+								"v1",
+								"users",
+								"{{user_id}}"
+							]
+						},
+						"description": "Retrieves detailed information about a specific user by their ID."
+					},
+					"response": []
+				},
+				{
+					"name": "Get Current User (Me)",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "https://{{aha_subdomain}}.aha.io/api/v1/me",
+							"protocol": "https",
+							"host": [
+								"{{aha_subdomain}}",
+								"aha",
+								"io"
+							],
+							"path": [
+								"api",
+								"v1",
+								"me"
+							]
+						},
+						"description": "Retrieves information about the currently authenticated user (based on the API key)."
+					},
+					"response": []
 				}
-			},
-			"response": []
+			]
 		},
 		{
-			"name": "Strategic Models - List All Strategic Models",
-			"request": {
-				"method": "GET",
-				"header": [],
-				"url": {
-					"raw": "https://my-aha-instance.aha.io/api/v1/strategy_models",
-					"protocol": "https",
-					"host": [
-						"my-aha-instance",
-						"aha",
-						"io"
-					],
-					"path": [
-						"api",
-						"v1",
-						"strategy_models"
-					]
+			"name": "Custom Reports",
+			"description": "Endpoints for retrieving custom pivot reports and saved views",
+			"item": [
+				{
+					"name": "Get List View of A Saved Report",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "https://{{aha_subdomain}}.aha.io/api/v1/bookmarks/custom_pivots/{{pivot_id}}?view=list",
+							"protocol": "https",
+							"host": [
+								"{{aha_subdomain}}",
+								"aha",
+								"io"
+							],
+							"path": [
+								"api",
+								"v1",
+								"bookmarks",
+								"custom_pivots",
+								"{{pivot_id}}"
+							],
+							"query": [
+								{
+									"key": "view",
+									"value": "list"
+								}
+							]
+						},
+						"description": "Retrieves the list view of a saved custom pivot report. The pivot_id can be found in the URL when viewing the report in Aha.io."
+					},
+					"response": []
+				},
+				{
+					"name": "Get Pivot View of A Saved Report",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "https://{{aha_subdomain}}.aha.io/api/v1/bookmarks/custom_pivots/{{pivot_id}}?view=pivot",
+							"protocol": "https",
+							"host": [
+								"{{aha_subdomain}}",
+								"aha",
+								"io"
+							],
+							"path": [
+								"api",
+								"v1",
+								"bookmarks",
+								"custom_pivots",
+								"{{pivot_id}}"
+							],
+							"query": [
+								{
+									"key": "view",
+									"value": "pivot"
+								}
+							]
+						},
+						"description": "Retrieves the pivot view of a saved custom pivot report."
+					},
+					"response": []
 				}
-			},
-			"response": []
+			]
 		},
 		{
-			"name": "Strategic Positions - List All Strategic Positions",
-			"request": {
-				"method": "GET",
-				"header": [],
-				"url": {
-					"raw": "https://my-aha-instance.aha.io/api/v1/strategy_positions",
-					"protocol": "https",
-					"host": [
-						"my-aha-instance",
-						"aha",
-						"io"
-					],
-					"path": [
-						"api",
-						"v1",
-						"strategy_positions"
-					]
+			"name": "To-Dos",
+			"description": "Endpoints for managing and retrieving to-do items",
+			"item": [
+				{
+					"name": "List All To-Dos",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "https://{{aha_subdomain}}.aha.io/api/v1/to_dos",
+							"protocol": "https",
+							"host": [
+								"{{aha_subdomain}}",
+								"aha",
+								"io"
+							],
+							"path": [
+								"api",
+								"v1",
+								"to_dos"
+							],
+							"query": [
+								{
+									"key": "page",
+									"value": "1",
+									"disabled": true
+								},
+								{
+									"key": "per_page",
+									"value": "50",
+									"disabled": true
+								}
+							]
+						},
+						"description": "Retrieves a paginated list of all to-do items."
+					},
+					"response": []
+				},
+				{
+					"name": "Get A Specific To-Do",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "https://{{aha_subdomain}}.aha.io/api/v1/to_dos/{{todo_id}}",
+							"protocol": "https",
+							"host": [
+								"{{aha_subdomain}}",
+								"aha",
+								"io"
+							],
+							"path": [
+								"api",
+								"v1",
+								"to_dos",
+								"{{todo_id}}"
+							]
+						},
+						"description": "Retrieves detailed information about a specific to-do item by its ID."
+					},
+					"response": []
 				}
-			},
-			"response": []
+			]
 		},
 		{
-			"name": "Initiatives - List All Initiatives",
-			"request": {
-				"method": "GET",
-				"header": [],
-				"url": {
-					"raw": "https://my-aha-instance.aha.io/api/v1/features/",
-					"protocol": "https",
-					"host": [
-						"my-aha-instance",
-						"aha",
-						"io"
-					],
-					"path": [
-						"api",
-						"v1",
-						"features",
-						""
-					]
+			"name": "Comments",
+			"description": "Endpoints for retrieving comments on various objects",
+			"item": [
+				{
+					"name": "List Comments For A Feature",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "https://{{aha_subdomain}}.aha.io/api/v1/features/{{product_id}}-123/comments",
+							"protocol": "https",
+							"host": [
+								"{{aha_subdomain}}",
+								"aha",
+								"io"
+							],
+							"path": [
+								"api",
+								"v1",
+								"features",
+								"{{product_id}}-123",
+								"comments"
+							]
+						},
+						"description": "Retrieves a list of all comments on a specific feature."
+					},
+					"response": []
+				},
+				{
+					"name": "List Comments For An Idea",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "https://{{aha_subdomain}}.aha.io/api/v1/ideas/{{idea_id}}/comments",
+							"protocol": "https",
+							"host": [
+								"{{aha_subdomain}}",
+								"aha",
+								"io"
+							],
+							"path": [
+								"api",
+								"v1",
+								"ideas",
+								"{{idea_id}}",
+								"comments"
+							]
+						},
+						"description": "Retrieves a list of all comments on a specific idea."
+					},
+					"response": []
 				}
-			},
-			"response": []
+			]
 		},
 		{
-			"name": "Initiatives - Get A Specific Initiative",
-			"request": {
-				"method": "GET",
-				"header": [],
-				"url": {
-					"raw": "https://my-aha-instance.aha.io/api/v1/features/",
-					"protocol": "https",
-					"host": [
-						"my-aha-instance",
-						"aha",
-						"io"
-					],
-					"path": [
-						"api",
-						"v1",
-						"features",
-						""
-					]
+			"name": "Integrations",
+			"description": "Endpoints for managing integration records",
+			"item": [
+				{
+					"name": "List All Integrations",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "https://{{aha_subdomain}}.aha.io/api/v1/integrations",
+							"protocol": "https",
+							"host": [
+								"{{aha_subdomain}}",
+								"aha",
+								"io"
+							],
+							"path": [
+								"api",
+								"v1",
+								"integrations"
+							]
+						},
+						"description": "Retrieves a list of all integrations configured in your Aha.io account."
+					},
+					"response": []
+				},
+				{
+					"name": "Get A Specific Integration",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "https://{{aha_subdomain}}.aha.io/api/v1/integrations/{{integration_id}}",
+							"protocol": "https",
+							"host": [
+								"{{aha_subdomain}}",
+								"aha",
+								"io"
+							],
+							"path": [
+								"api",
+								"v1",
+								"integrations",
+								"{{integration_id}}"
+							]
+						},
+						"description": "Retrieves detailed information about a specific integration."
+					},
+					"response": []
 				}
-			},
-			"response": []
-		},
-		{
-			"name": "Releases - List Releases In A Product",
-			"request": {
-				"method": "GET",
-				"header": [],
-				"url": {
-					"raw": "https://my-aha-instance.aha.io/api/v1/products/B2EB/releases",
-					"protocol": "https",
-					"host": [
-						"my-aha-instance",
-						"aha",
-						"io"
-					],
-					"path": [
-						"api",
-						"v1",
-						"products",
-						"B2EB",
-						"releases"
-					]
-				}
-			},
-			"response": []
-		},
-		{
-			"name": "Releases - Get A Specific Release",
-			"request": {
-				"method": "GET",
-				"header": [],
-				"url": {
-					"raw": "https://my-aha-instance.aha.io/api/v1/releases/B2EB-R-1",
-					"protocol": "https",
-					"host": [
-						"my-aha-instance",
-						"aha",
-						"io"
-					],
-					"path": [
-						"api",
-						"v1",
-						"releases",
-						"B2EB-R-1"
-					]
-				}
-			},
-			"response": []
-		},
-		{
-			"name": "Release Phases - List Phases For A Release",
-			"request": {
-				"method": "GET",
-				"header": [],
-				"url": {
-					"raw": "https://my-aha-instance.aha.io/api/v1/releases/B2EB-R-1/release_phases",
-					"protocol": "https",
-					"host": [
-						"my-aha-instance",
-						"aha",
-						"io"
-					],
-					"path": [
-						"api",
-						"v1",
-						"releases",
-						"B2EB-R-1",
-						"release_phases"
-					]
-				}
-			},
-			"response": []
-		},
-		{
-			"name": "Epics - List All Epics",
-			"request": {
-				"method": "GET",
-				"header": [],
-				"url": {
-					"raw": "https://my-aha-instance.aha.io/api/v1/features/",
-					"protocol": "https",
-					"host": [
-						"my-aha-instance",
-						"aha",
-						"io"
-					],
-					"path": [
-						"api",
-						"v1",
-						"features",
-						""
-					]
-				}
-			},
-			"response": []
-		},
-		{
-			"name": "Epics - Get A Specific Epic",
-			"request": {
-				"method": "GET",
-				"header": [],
-				"url": {
-					"raw": "https://my-aha-instance.aha.io/api/v1/features/",
-					"protocol": "https",
-					"host": [
-						"my-aha-instance",
-						"aha",
-						"io"
-					],
-					"path": [
-						"api",
-						"v1",
-						"features",
-						""
-					]
-				}
-			},
-			"response": []
-		},
-		{
-			"name": "Features - List All Features",
-			"request": {
-				"method": "GET",
-				"header": [],
-				"url": {
-					"raw": "https://my-aha-instance.aha.io/api/v1/features",
-					"protocol": "https",
-					"host": [
-						"my-aha-instance",
-						"aha",
-						"io"
-					],
-					"path": [
-						"api",
-						"v1",
-						"features"
-					]
-				}
-			},
-			"response": []
-		},
-		{
-			"name": "Features - Get A Specific Feature",
-			"request": {
-				"method": "GET",
-				"header": [],
-				"url": {
-					"raw": "https://my-aha-instance.aha.io/api/v1/features/DEMO-16",
-					"protocol": "https",
-					"host": [
-						"my-aha-instance",
-						"aha",
-						"io"
-					],
-					"path": [
-						"api",
-						"v1",
-						"features",
-						"DEMO-16"
-					]
-				}
-			},
-			"response": []
-		},
-		{
-			"name": "Requirements - List Requirements For A Feature",
-			"request": {
-				"method": "GET",
-				"header": [],
-				"url": {
-					"raw": "https://my-aha-instance.aha.io/api/v1/features/DEMO-16/requirements",
-					"protocol": "https",
-					"host": [
-						"my-aha-instance",
-						"aha",
-						"io"
-					],
-					"path": [
-						"api",
-						"v1",
-						"features",
-						"DEMO-16",
-						"requirements"
-					]
-				}
-			},
-			"response": []
-		},
-		{
-			"name": "Ideas - List All Ideas",
-			"request": {
-				"method": "GET",
-				"header": [],
-				"url": {
-					"raw": "https://my-aha-instance.aha.io/api/v1/features/",
-					"protocol": "https",
-					"host": [
-						"my-aha-instance",
-						"aha",
-						"io"
-					],
-					"path": [
-						"api",
-						"v1",
-						"features",
-						""
-					]
-				}
-			},
-			"response": []
-		},
-		{
-			"name": "Users - List All Users",
-			"request": {
-				"method": "GET",
-				"header": [],
-				"url": {
-					"raw": "https://my-aha-instance.aha.io/api/v1/users",
-					"protocol": "https",
-					"host": [
-						"my-aha-instance",
-						"aha",
-						"io"
-					],
-					"path": [
-						"api",
-						"v1",
-						"users"
-					]
-				}
-			},
-			"response": []
-		},
-		{
-			"name": "Custom Pivots - Get the List View of A Saved Report",
-			"request": {
-				"method": "GET",
-				"header": [],
-				"url": {
-					"raw": "https://my-aha-instance.aha.io/api/v1/bookmarks/custom_pivots/7137891213306550581?view=list",
-					"protocol": "https",
-					"host": [
-						"my-aha-instance",
-						"aha",
-						"io"
-					],
-					"path": [
-						"api",
-						"v1",
-						"bookmarks",
-						"custom_pivots",
-						"7137891213306550581"
-					],
-					"query": [
-						{
-							"key": "view",
-							"value": "list"
-						}
-					]
-				}
-			},
-			"response": []
-		},
-		{
-			"name": "Custom Pivots - Get the Pivot View of A Saved Report",
-			"request": {
-				"method": "GET",
-				"header": [],
-				"url": {
-					"raw": "https://my-aha-instance.io/api/v1/bookmarks/custom_pivots/7137891213306550581?view=pivot",
-					"protocol": "https",
-					"host": [
-						"my-aha-instance",
-						"io"
-					],
-					"path": [
-						"api",
-						"v1",
-						"bookmarks",
-						"custom_pivots",
-						"7137891213306550581"
-					],
-					"query": [
-						{
-							"key": "view",
-							"value": "pivot"
-						}
-					]
-				}
-			},
-			"response": []
+			]
 		}
 	],
 	"auth": {
@@ -574,7 +1019,7 @@
 		"bearer": [
 			{
 				"key": "token",
-				"value": "aaaaaaa",
+				"value": "{{aha_api_key}}",
 				"type": "string"
 			}
 		]
@@ -585,7 +1030,19 @@
 			"script": {
 				"type": "text/javascript",
 				"exec": [
-					""
+					"// Pre-request script runs before every request",
+					"// Validates that required environment variables are set",
+					"",
+					"const subdomain = pm.environment.get('aha_subdomain');",
+					"const apiKey = pm.environment.get('aha_api_key');",
+					"",
+					"if (!subdomain) {",
+					"    console.warn('Warning: aha_subdomain environment variable is not set');",
+					"}",
+					"",
+					"if (!apiKey) {",
+					"    console.warn('Warning: aha_api_key environment variable is not set');",
+					"}"
 				]
 			}
 		},
@@ -594,9 +1051,92 @@
 			"script": {
 				"type": "text/javascript",
 				"exec": [
-					""
+					"// Test script runs after every request",
+					"",
+					"// Check for successful response",
+					"pm.test('Response status is 200', function() {",
+					"    pm.response.to.have.status(200);",
+					"});",
+					"",
+					"// Check response time",
+					"pm.test('Response time is acceptable', function() {",
+					"    pm.expect(pm.response.responseTime).to.be.below(5000);",
+					"});",
+					"",
+					"// Validate JSON response",
+					"pm.test('Response is valid JSON', function() {",
+					"    pm.response.to.be.json;",
+					"});"
 				]
 			}
+		}
+	],
+	"variable": [
+		{
+			"key": "aha_subdomain",
+			"value": "my-company",
+			"type": "string",
+			"description": "Your Aha.io subdomain (e.g., 'mycompany' from mycompany.aha.io)"
+		},
+		{
+			"key": "aha_api_key",
+			"value": "",
+			"type": "string",
+			"description": "Your Aha.io API key"
+		},
+		{
+			"key": "product_id",
+			"value": "PROD",
+			"type": "string",
+			"description": "Default product reference prefix"
+		},
+		{
+			"key": "initiative_id",
+			"value": "",
+			"type": "string",
+			"description": "Initiative ID for specific lookups"
+		},
+		{
+			"key": "epic_id",
+			"value": "",
+			"type": "string",
+			"description": "Epic ID for specific lookups"
+		},
+		{
+			"key": "idea_id",
+			"value": "",
+			"type": "string",
+			"description": "Idea ID for specific lookups"
+		},
+		{
+			"key": "goal_id",
+			"value": "",
+			"type": "string",
+			"description": "Goal ID for specific lookups"
+		},
+		{
+			"key": "user_id",
+			"value": "",
+			"type": "string",
+			"description": "User ID for specific lookups"
+		},
+		{
+			"key": "pivot_id",
+			"value": "",
+			"type": "string",
+			"description": "Custom pivot report ID"
+		},
+		{
+			"key": "todo_id",
+			"value": "",
+			"type": "string",
+			"description": "To-do item ID"
+		},
+		{
+			"key": "integration_id",
+			"value": "",
+			"type": "string",
+			"description": "Integration ID"
 		}
 	]
 }
